@@ -12,7 +12,7 @@ The UI doesn't know anything about a specific calculator ahead of time. Each cal
 
 ### Landing Page
 
-One card per calculator in the registry. Each card checks the calculator's `/health` every few seconds and shows green (online) or red (offline), so whatever dev containers I have running are the calculators I can use. Offline cards show the `make up` command to start them.
+One card per calculator in the registry. Each card checks the calculator's `/health` every few seconds and shows green (online) or red (offline), so whatever dev containers I have running are the calculators I can use. Offline cards show the `docker compose` command to start them.
 
 Tick a few online calculators and **Run selected** submits all of them at once, each with whatever inputs were last set on its page (or its defaults).
 
@@ -64,7 +64,8 @@ No CORS headaches, and it's the same idea as an ingress in front of services on 
 
 ```bash
 cd ML-Dev-Workspace
-make up              # calculators, shared MLflow and the UI
+docker compose up -d                   # shared MLflow, Postgres and the UI
+docker compose --profile all up -d     # plus every calculator
 ```
 
 Then open http://localhost:5173.

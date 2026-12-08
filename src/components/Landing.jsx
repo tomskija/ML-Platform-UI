@@ -34,7 +34,7 @@ export default function Landing({ calculators, health, schemas, selected, onTogg
               </div>
               <h2 className="calc-card-title">{schema?.title || c.label}</h2>
               <p className="calc-card-desc">
-                {isOn ? (schema?.description || 'Loading schema…') : status === 'checking' ? 'Checking…' : <>Offline. Start it with <code>make up P={c.name}</code></>}
+                {isOn ? (schema?.description || 'Loading schema…') : status === 'checking' ? 'Checking…' : <>Offline. Start it with <code>docker compose --profile {c.name} up -d</code></>}
               </p>
               <div className="calc-card-foot">
                 <span className="mono dim">{c.label}</span>
